@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HELLO PATIENT</title>
+</head>
+<style>
+  body {
+    padding: 25px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url("https://media.istockphoto.com/id/638647102/photo/health-is-wealth.jpg?s=612x612&w=0&k=20&c=Pww2DX93GOOQHftznNKQZeJBAeRh0ebjH3AB1FRBJmY=");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-weight: 500;
+    color: #0A2A43;
+  }
+
+  section { display: none; }
+  .active { display: block; }
+
+  button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: bisque;
+    color: #0A2A43;
+    border: 1px solid #0A2A43;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  button:hover { background-color: #f5c99a; }
+
+  input, textarea, select {
+    padding: 8px;
+    color: #0A2A43;
+  }
+
+  input[type="text"] {
+    width: 250px;
+    margin-bottom: 10px;
+  }
+
+  table {
+    background-color: aliceblue;
+    border-style: double;
+    border-collapse: collapse;
+    color: #0A2A43;
+    width: 100%;
+    max-width: 950px;
+  }
+
+  th, td {
+    padding: 8px 12px;
+    border: 1px solid black;
+  }
+
+  th { background-color: #cce4f7; }
+
+  h1 { color: #0A2A43; font-size: 36px; font-weight: bold; }
+  h2 { color: #144766; font-size: 26px; font-weight: bold; }
+  h3 { color: #3A6F8F; font-size: 20px; }
+
+  /* SUGGESTION BOX */
+  .suggestion-box {
+    background-color: rgba(240, 248, 255, 0.93);
+    border: 2px solid #144766;
+    border-radius: 10px;
+    padding: 20px 25px;
+    max-width: 600px;
+    margin-top: 10px;
+  }
+
+  .suggestion-box textarea {
+    width: 95%;
+    height: 80px;
+    margin-bottom: 10px;
+    border: 1px solid #144766;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    resize: vertical;
+    padding: 8px;
+    color: #0A2A43;
+  }
+
+  .suggestion-box input[type="text"] {
+    width: 95%;
+    margin-bottom: 10px;
+    border: 1px solid #144766;
+    border-radius: 5px;
+  }
+
+  #suggestionsList { margin-top: 15px; max-height: 300px; overflow-y: auto; }
+
+  .suggestion-item {
+    background-color: #e8f4fd;
+    border-left: 4px solid #144766;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+  }
+
+  .suggestion-item .s-name { font-weight: bold; color: #0A2A43; font-size: 13px; }
+  .suggestion-item .s-text { color: #144766; margin-top: 4px; font-size: 14px; }
+  .suggestion-item .s-time { font-size: 11px; color: #888; margin-top: 4px; }
+
+  .no-suggestions { color: #888; font-style: italic; font-size: 14px; }
+</style>
+
+<body>
+
+<!-- ==================== HOME PAGE ==================== -->
+<section id="home" class="active">
+  <h1>HELLO VISITORS</h1>
+  <h2>Here are many different doctors with addresses</h2>
+  <h2>Our duty is to give you solution for your problem</h2>
+
+  <h3>Please choose one of the doctor fields below</h3>
+
+  <select id="myDropdown" onchange="showPage()">
+    <option value="">-- Select a doctor field --</option>
+    <option value="optha">Ophthalmologist</option>
+    <option value="pedia">Pediatrics</option>
+    <option value="neuro">Neurologist</option>
+    <option value="cardio">Cardiologist</option>
+    <option value="multi">Multi-specialist</option>
+  </select>
+
+  <br><br>
+
+  <!-- EYE CARE -->
+  <h1>Recommended Eye Care Hospitals</h1>
+  <table>
+    <tr><th>Eye Care Hospitals</th><th>Address</th></tr>
+    <tr><td>Asg Eye Care</td><td>Shivaji Nagar near Arera Colony</td></tr>
+    <tr><td>Ajwani Eye Hospital</td><td>Sindhi Colony</td></tr>
+    <tr><td>Centre for Sight Hospital</td><td>Habibganj</td></tr>
+    <tr><td>Prakash Eye Care and Laser Centre</td><td>MP Nagar</td></tr>
+    <tr><td>Maatashri Netralaya</td><td>Gulmohar Colony Area</td></tr>
+  </table>
+
+  <br>
+
+  <!-- GOVERNMENT HOSPITALS -->
+  <h1>Recommended Government Hospitals</h1>
+  <h2>AIIMS is not included due to not having a number</h2>
+  <table>
+    <tr><th>Government Hospitals</th><th>Contact Numbers</th></tr>
+    <tr><td>Hamidia Hospitals</td><td>755-2660233</td></tr>
+    <tr><td>BHMRC</td><td>755-2742121</td></tr>
+    <tr><td>Sultania Zanana Hospital</td><td>755-2660233</td></tr>
+    <tr><td>Civil Hospital</td><td>755-2551151</td></tr>
+    <tr><td>Old Chirayu Hospital</td><td>+91 98260 90034</td></tr>
+  </table>
+
+  <br>
+
+  <!-- ALL HOSPITALS DIRECTORY -->
+  <h1>&#127973; All Hospitals &amp; Doctors Directory</h1>
+  <h3>Complete list of every specialist available on this website</h3>
+  <table>
+    <tr>
+      <th>Doctor / Hospital</th>
+      <th>Specialization</th>
+      <th>Address</th>
+      <th>Contact</th>
+      <th>Category</th>
+    </tr>
+    <!-- EYE -->
+    <tr><td>Dr. Sharma Eye Care</td><td>Ophthalmologist</td><td>MP Nagar</td><td>-</td><td>Eye</td></tr>
+    <tr><td>Shriram Eye Hospital</td><td>Ophthalmologist</td><td>Indrapuri</td><td>-</td><td>Eye</td></tr>
+    <tr><td>Bansal Vision Center</td><td>Ophthalmologist</td><td>Kolar Road</td><td>-</td><td>Eye</td></tr>
+    <tr><td>Dr. Riya Chauhan</td><td>Eye Specialist</td><td>Berasia Road</td><td>+91 79901 14522</td><td>Eye</td></tr>
+    <tr><td>Dr. Swati Dube</td><td>Eye Surgeon</td><td>Peergate</td><td>+91 70241 22181</td><td>Eye</td></tr>
+    <!-- PEDIATRICS -->
+    <tr><td>Dr. Raj Pediatric Clinic</td><td>Pediatrics</td><td>Arera Colony</td><td>-</td><td>Pediatrics</td></tr>
+    <tr><td>Kids Care Hospital</td><td>Pediatrics</td><td>Govindpura</td><td>-</td><td>Pediatrics</td></tr>
+    <tr><td>Sanjivani Child Clinic</td><td>Pediatrics</td><td>Hoshangabad Road</td><td>-</td><td>Pediatrics</td></tr>
+    <tr><td>Dr. Srishti Nair</td><td>Pediatrician</td><td>Arera Colony</td><td>+91 70001 22910</td><td>Pediatrics</td></tr>
+    <tr><td>Dr. Prerana Tiwari</td><td>Child Specialist</td><td>Jawahar Chowk</td><td>+91 95166 22114</td><td>Pediatrics</td></tr>
+    <!-- NEUROLOGY -->
+    <tr><td>Bansal Hospital Neurology Dept</td><td>Neurologist</td><td>Shahpura</td><td>-</td><td>Neurology</td></tr>
+    <tr><td>AIIMS Neurology Wing</td><td>Neurologist</td><td>Saket Nagar</td><td>-</td><td>Neurology</td></tr>
+    <tr><td>Chirayu Neurology Clinic</td><td>Neurologist</td><td>Raisen Road</td><td>-</td><td>Neurology</td></tr>
+    <tr><td>Dr. Harish Tiwari</td><td>Neurologist</td><td>Shahpura</td><td>+91 79900 11452</td><td>Neurology</td></tr>
+    <tr><td>Dr. Raghav Ghosh</td><td>Neurosurgeon</td><td>Hamidia Road</td><td>+91 81721 66140</td><td>Neurology</td></tr>
+    <!-- CARDIOLOGY -->
+    <tr><td>Hamidia Hospital Cardiology</td><td>Cardiologist</td><td>Old City</td><td>-</td><td>Cardiology</td></tr>
+    <tr><td>Bhopal Heart Care Clinic</td><td>Cardiologist</td><td>MP Nagar</td><td>-</td><td>Cardiology</td></tr>
+    <tr><td>Shalby Hospital Heart Unit</td><td>Cardiologist</td><td>Hoshangabad Road</td><td>-</td><td>Cardiology</td></tr>
+    <tr><td>Dr. Rajesh Sharma</td><td>Cardiologist</td><td>AIIMS Road</td><td>+91 84359 22011</td><td>Cardiology</td></tr>
+    <tr><td>Dr. Sandeep Verma</td><td>Cardiologist</td><td>JP Hospital</td><td>+91 99810 77411</td><td>Cardiology</td></tr>
+    <!-- MULTI-SPECIALIST -->
+    <tr><td>Bansal Hospital</td><td>Multi-Specialist</td><td>Shahpura</td><td>-</td><td>Multi-Specialist</td></tr>
+    <tr><td>AIIMS Bhopal</td><td>Multi-Specialist</td><td>Saket Nagar</td><td>-</td><td>Multi-Specialist</td></tr>
+    <tr><td>Vardhman Hospital</td><td>Multi-Specialist</td><td>Kolar Road</td><td>-</td><td>Multi-Specialist</td></tr>
+    <tr><td>Paliwal Hospital</td><td>Multi-Specialist</td><td>Plot no.26-27, ISBT, Hoshangabad Road</td><td>-</td><td>Multi-Specialist</td></tr>
+    <tr><td>MIMS Hospital Bhopal</td><td>Multi-Specialist</td><td>Near RGPV</td><td>0755-2995167</td><td>Multi-Specialist</td></tr>
+    <tr><td>Bhopal Children Multi-Speciality Hospital</td><td>Multi-Specialist</td><td>Chunabhatti, Kolar Road</td><td>0755-4423174</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Meera Gupta</td><td>Gynaecologist</td><td>Kolar Road</td><td>+91 98265 55410</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Vikram Soni</td><td>Orthopedic</td><td>MP Nagar</td><td>+91 97555 82112</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Kavita Malhotra</td><td>Dermatologist</td><td>Gulmohar</td><td>+91 78800 44521</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Arvind Mishra</td><td>ENT Specialist</td><td>Raisen Road</td><td>+91 96300 11521</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Pooja Thakur</td><td>General Physician</td><td>Baghmugaliya</td><td>+91 99770 11289</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Namrata Singh</td><td>Gastroenterologist</td><td>Koh-e-Fiza</td><td>+91 75540 11002</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Shubham Jain</td><td>Urologist</td><td>Shivaji Nagar</td><td>+91 90399 44221</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Ananya Patel</td><td>Psychiatrist</td><td>Arera Hills</td><td>+91 84477 55221</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Rohit Agarwal</td><td>Nephrologist</td><td>Habibganj</td><td>+91 75660 88001</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Mohan Prasad</td><td>Oncologist</td><td>Indrapuri</td><td>+91 99071 13552</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Pankaj Saxena</td><td>Endocrinologist</td><td>Board Office Area</td><td>+91 88100 11254</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Sneha Varma</td><td>Dentist</td><td>Sharda Nagar</td><td>+91 90982 11478</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Abhishek Rana</td><td>Physician</td><td>Minal Residency</td><td>+91 87188 99001</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Jaya Shastri</td><td>Dermatologist</td><td>TT Nagar</td><td>+91 82491 00451</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Krish Malhotra</td><td>Physiotherapist</td><td>Shahjehanabad</td><td>+91 88121 55140</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Naveen Jain</td><td>Chest Specialist</td><td>Roshanpura</td><td>+91 96699 00214</td><td>Multi-Specialist</td></tr>
+    <tr><td>Dr. Mehul Soni</td><td>ENT Surgeon</td><td>Lalghati</td><td>+91 90490 77454</td><td>Multi-Specialist</td></tr>
+  </table>
+
+  <br>
+
+  <!-- SUGGESTION BOX -->
+  <h1>&#128172; Suggestion Box</h1>
+  <h3>Have a suggestion or feedback? Share it — everyone visiting can see it!</h3>
+  <div class="suggestion-box">
+    <input type="text" id="suggestName" placeholder="Your name (optional)" style="display:block;">
+    <br>
+    <textarea id="suggestText" placeholder="Write your suggestion or feedback here..."></textarea>
+    <br>
+    <button onclick="submitSuggestion()">&#128394; Submit Suggestion</button>
+
+    <div id="suggestionsList">
+      <p class="no-suggestions">No suggestions yet. Be the first to share!</p>
+    </div>
+  </div>
+
+  <br><br>
+</section>
+
+<!-- ==================== OPHTHALMOLOGIST PAGE ==================== -->
+<section id="optha">
+  <h2>Ophthalmologist / Eye Specialists</h2>
+  <input type="text" placeholder="Search hospital or doctor..." onkeyup="searchTable('optha')">
+  <table border="1" cellpadding="5">
+    <tr><th>Doctor / Hospital / Clinic</th><th>Specialization</th><th>Address</th><th>Contact</th></tr>
+    <tr><td>Dr. Sharma Eye Care</td><td>Ophthalmologist</td><td>MP Nagar</td><td>-</td></tr>
+    <tr><td>Shriram Eye Hospital</td><td>Ophthalmologist</td><td>Indrapuri</td><td>-</td></tr>
+    <tr><td>Bansal Vision Center</td><td>Ophthalmologist</td><td>Kolar Road</td><td>-</td></tr>
+    <tr><td>Dr. Riya Chauhan</td><td>Eye Specialist</td><td>Berasia Road</td><td>+91 79901 14522</td></tr>
+    <tr><td>Dr. Swati Dube</td><td>Eye Surgeon</td><td>Peergate</td><td>+91 70241 22181</td></tr>
+  </table>
+  <button onclick="goHome()">Back to Home</button>
+</section>
+
+<!-- ==================== PEDIATRICS PAGE ==================== -->
+<section id="pedia">
+  <h2>Pediatrics / Child Specialists</h2>
+  <input type="text" placeholder="Search hospital or doctor..." onkeyup="searchTable('pedia')">
+  <table border="1" cellpadding="5">
+    <tr><th>Doctor / Hospital / Clinic</th><th>Specialization</th><th>Address</th><th>Contact</th></tr>
+    <tr><td>Dr. Raj Pediatric Clinic</td><td>Pediatrics</td><td>Arera Colony</td><td>-</td></tr>
+    <tr><td>Kids Care Hospital</td><td>Pediatrics</td><td>Govindpura</td><td>-</td></tr>
+    <tr><td>Sanjivani Child Clinic</td><td>Pediatrics</td><td>Hoshangabad Road</td><td>-</td></tr>
+    <tr><td>Dr. Srishti Nair</td><td>Pediatrician</td><td>Arera Colony</td><td>+91 70001 22910</td></tr>
+    <tr><td>Dr. Prerana Tiwari</td><td>Child Specialist</td><td>Jawahar Chowk</td><td>+91 95166 22114</td></tr>
+  </table>
+  <button onclick="goHome()">Back to Home</button>
+</section>
+
+<!-- ==================== NEUROLOGIST PAGE ==================== -->
+<section id="neuro">
+  <h2>Neurologists / Neurosurgeons</h2>
+  <input type="text" placeholder="Search hospital or doctor..." onkeyup="searchTable('neuro')">
+  <table border="1" cellpadding="5">
+    <tr><th>Doctor / Hospital / Clinic</th><th>Specialization</th><th>Address</th><th>Contact</th></tr>
+    <tr><td>Bansal Hospital Neurology Dept</td><td>Neurologist</td><td>Shahpura</td><td>-</td></tr>
+    <tr><td>AIIMS Neurology Wing</td><td>Neurologist</td><td>Saket Nagar</td><td>-</td></tr>
+    <tr><td>Chirayu Neurology Clinic</td><td>Neurologist</td><td>Raisen Road</td><td>-</td></tr>
+    <tr><td>Dr. Harish Tiwari</td><td>Neurologist</td><td>Shahpura</td><td>+91 79900 11452</td></tr>
+    <tr><td>Dr. Raghav Ghosh</td><td>Neurosurgeon</td><td>Hamidia Road</td><td>+91 81721 66140</td></tr>
+  </table>
+  <button onclick="goHome()">Back to Home</button>
+</section>
+
+<!-- ==================== CARDIOLOGIST PAGE ==================== -->
+<section id="cardio">
+  <h2>Cardiologists</h2>
+  <input type="text" placeholder="Search hospital or doctor..." onkeyup="searchTable('cardio')">
+  <table border="1" cellpadding="5">
+    <tr><th>Doctor / Hospital / Clinic</th><th>Specialization</th><th>Address</th><th>Contact</th></tr>
+    <tr><td>Hamidia Hospital Cardiology</td><td>Cardiologist</td><td>Old City</td><td>-</td></tr>
+    <tr><td>Bhopal Heart Care Clinic</td><td>Cardiologist</td><td>MP Nagar</td><td>-</td></tr>
+    <tr><td>Shalby Hospital Heart Unit</td><td>Cardiologist</td><td>Hoshangabad Road</td><td>-</td></tr>
+    <tr><td>Dr. Rajesh Sharma</td><td>Cardiologist</td><td>AIIMS Road</td><td>+91 84359 22011</td></tr>
+    <tr><td>Dr. Sandeep Verma</td><td>Cardiologist</td><td>JP Hospital</td><td>+91 99810 77411</td></tr>
+  </table>
+  <button onclick="goHome()">Back to Home</button>
+</section>
+
+<!-- ==================== MULTI-SPECIALIST PAGE ==================== -->
+<section id="multi">
+  <h2>Multi-Specialist Hospitals &amp; Doctors</h2>
+  <input type="text" placeholder="Search hospital or doctor..." onkeyup="searchTable('multi')">
+  <table border="1" cellpadding="5">
+    <tr><th>Doctor / Hospital</th><th>Specialization</th><th>Address</th><th>Contact</th></tr>
+    <tr><td>Bansal Hospital</td><td>Multi-Specialist</td><td>Shahpura</td><td>-</td></tr>
+    <tr><td>AIIMS Bhopal</td><td>Multi-Specialist</td><td>Saket Nagar</td><td>-</td></tr>
+    <tr><td>Vardhman Hospital</td><td>Multi-Specialist</td><td>Kolar Road</td><td>-</td></tr>
+    <tr><td>Paliwal Hospital</td><td>Multi-Specialist</td><td>Plot no.26-27, ISBT, Hoshangabad Road</td><td>-</td></tr>
+    <tr><td>MIMS Hospital Bhopal</td><td>Multi-Specialist</td><td>Near RGPV</td><td>0755-2995167</td></tr>
+    <tr><td>Bhopal Children Multi-Speciality Hospital</td><td>Multi-Specialist</td><td>Chunabhatti, Kolar Road</td><td>0755-4423174</td></tr>
+    <tr><td>Dr. Meera Gupta</td><td>Gynaecologist</td><td>Kolar Road</td><td>+91 98265 55410</td></tr>
+    <tr><td>Dr. Vikram Soni</td><td>Orthopedic</td><td>MP Nagar</td><td>+91 97555 82112</td></tr>
+    <tr><td>Dr. Kavita Malhotra</td><td>Dermatologist</td><td>Gulmohar</td><td>+91 78800 44521</td></tr>
+    <tr><td>Dr. Arvind Mishra</td><td>ENT Specialist</td><td>Raisen Road</td><td>+91 96300 11521</td></tr>
+    <tr><td>Dr. Pooja Thakur</td><td>General Physician</td><td>Baghmugaliya</td><td>+91 99770 11289</td></tr>
+    <tr><td>Dr. Namrata Singh</td><td>Gastroenterologist</td><td>Koh-e-Fiza</td><td>+91 75540 11002</td></tr>
+    <tr><td>Dr. Shubham Jain</td><td>Urologist</td><td>Shivaji Nagar</td><td>+91 90399 44221</td></tr>
+    <tr><td>Dr. Ananya Patel</td><td>Psychiatrist</td><td>Arera Hills</td><td>+91 84477 55221</td></tr>
+    <tr><td>Dr. Rohit Agarwal</td><td>Nephrologist</td><td>Habibganj</td><td>+91 75660 88001</td></tr>
+    <tr><td>Dr. Mohan Prasad</td><td>Oncologist</td><td>Indrapuri</td><td>+91 99071 13552</td></tr>
+    <tr><td>Dr. Pankaj Saxena</td><td>Endocrinologist</td><td>Board Office Area</td><td>+91 88100 11254</td></tr>
+    <tr><td>Dr. Sneha Varma</td><td>Dentist</td><td>Sharda Nagar</td><td>+91 90982 11478</td></tr>
+    <tr><td>Dr. Abhishek Rana</td><td>Physician</td><td>Minal Residency</td><td>+91 87188 99001</td></tr>
+    <tr><td>Dr. Jaya Shastri</td><td>Dermatologist</td><td>TT Nagar</td><td>+91 82491 00451</td></tr>
+    <tr><td>Dr. Krish Malhotra</td><td>Physiotherapist</td><td>Shahjehanabad</td><td>+91 88121 55140</td></tr>
+    <tr><td>Dr. Naveen Jain</td><td>Chest Specialist</td><td>Roshanpura</td><td>+91 96699 00214</td></tr>
+    <tr><td>Dr. Mehul Soni</td><td>ENT Surgeon</td><td>Lalghati</td><td>+91 90490 77454</td></tr>
+  </table>
+  <button onclick="goHome()">Back to Home</button>
+</section>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+  let suggestions = [];
+
+  function showPage() {
+    let selectValue = document.getElementById("myDropdown").value;
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    if (selectValue !== "") {
+      document.getElementById(selectValue).classList.add("active");
+    }
+  }
+
+  function goHome() {
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById("home").classList.add("active");
+    document.getElementById("myDropdown").value = "";
+  }
+
+  function searchTable(sectionId) {
+    let input = document.querySelector(`#${sectionId} input`).value.toLowerCase();
+    let rows = document.querySelectorAll(`#${sectionId} table tr`);
+    rows.forEach((row, index) => {
+      if (index === 0) return;
+      row.style.display = row.innerText.toLowerCase().includes(input) ? "" : "none";
+    });
+  }
+
+  function submitSuggestion() {
+    const nameInput = document.getElementById("suggestName").value.trim();
+    const textInput = document.getElementById("suggestText").value.trim();
+
+    if (!textInput) {
+      alert("Please write something before submitting!");
+      return;
+    }
+
+    const name = nameInput || "Anonymous Visitor";
+    const now = new Date();
+    const timeStr = now.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+
+    suggestions.push({ name, text: textInput, time: timeStr });
+
+    document.getElementById("suggestName").value = "";
+    document.getElementById("suggestText").value = "";
+
+    renderSuggestions();
+  }
+
+  function renderSuggestions() {
+    const list = document.getElementById("suggestionsList");
+    if (suggestions.length === 0) {
+      list.innerHTML = '<p class="no-suggestions">No suggestions yet. Be the first to share!</p>';
+      return;
+    }
+    list.innerHTML = suggestions.slice().reverse().map(s => `
+      <div class="suggestion-item">
+        <div class="s-name">&#128100; ${s.name}</div>
+        <div class="s-text">${s.text}</div>
+        <div class="s-time">&#128336; ${s.time}</div>
+      </div>
+    `).join("");
+  }
+</script>
+
+</body>
+</html>
