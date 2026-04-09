@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Hello Patient – Bhopal Doctor Directory</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init("HG-SBd2_yxgwE0TNd");</script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -794,16 +796,30 @@ function submitSuggestion() {
   const name = document.getElementById('suggestName').value.trim();
   const text = document.getElementById('suggestText').value.trim();
   if (!text) { alert('Please write something before submitting!'); return; }
-  suggestions.push({
+
+  const entry = {
     name: name || 'Anonymous Visitor',
     text,
     time: new Date().toLocaleString('en-IN', { dateStyle:'medium', timeStyle:'short' })
-  });
+  };
+
+  suggestions.push(entry);
   try { localStorage.setItem('bp_suggestions', JSON.stringify(suggestions)); } catch(e){}
+
+  emailjs.send("service_8u60qn7", "template_gfuzd0n", {
+    from_name: entry.name,
+    message: entry.text,
+    time: entry.time
+  }).then(() => {
+    alert('Suggestion submitted! Thank you 🙏');
+  }).catch(err => {
+    alert('Submitted locally, but email failed: ' + err.text);
+  });
+
   document.getElementById('suggestName').value = '';
   document.getElementById('suggestText').value = '';
   renderSuggestions();
-}
+  }
 
 // ── INIT ───────────────────────────────────────────────────────
 renderGrids();
